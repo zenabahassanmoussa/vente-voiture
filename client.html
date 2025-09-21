@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <title>Espace Client Premium - Zinat AutoMarket</title>
+  <a href="n.html" style="text-decoration: none; color: #c40eb4; font-weight: bold;">← Retour au tableau de bord</a>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      padding: 20px;
+      background-color: #f0f2f5;
+      color: #333;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px;
+      background: linear-gradient(135deg, #aa10af, #00bfff);
+      color: white;
+      border-radius: 10px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    h1, h2 {
+      margin: 0;
+      padding: 5px 0;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+    }
+
+    h2 {
+      font-size: 1.5rem;
+      font-weight: 300;
+    }
+
+    .cars-container {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 25px;
+      margin-top: 30px;
+    }
+
+    .car-card {
+      width: 280px;
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .car-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.15);
+    }
+
+    .car-image {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-bottom: 1px solid #eee;
+      transition: transform 0.4s ease;
+    }
+
+    .car-image:hover {
+      transform: scale(1.1);
+    }
+
+    .car-info {
+      padding: 15px;
+    }
+
+    .car-model {
+      font-size: 1.3rem;
+      margin: 0 0 5px 0;
+      color: #007bff;
+    }
+
+    .car-price {
+      font-weight: bold;
+      font-size: 1.1rem;
+      margin: 10px 0;
+    }
+
+    .car-status {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: 12px;
+      font-size: 0.8rem;
+      margin-bottom: 10px;
+    }
+
+    .new {
+      background-color: #d4edda;
+      color: #155724;
+    }
+
+    .used {
+      background-color: #fff3cd;
+      color: #856404;
+    }
+
+    .electric {
+      background-color: #cce5ff;
+      color: #8b119b;
+    }
+
+    .buy-btn {
+      width: 100%;
+      padding: 10px;
+      background-color: #a30b76;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background-color 0.3s;
+    }
+
+    .buy-btn:hover {
+      background-color: #83056e;
+    }
+
+    .contact-section {
+      margin-top: 50px;
+      text-align: center;
+    }
+
+    .contact-link {
+      display: inline-block;
+      padding: 12px 25px;
+      background-color: #44103b;
+      color: white;
+      text-decoration: none;
+      border-radius: 30px;
+      font-weight: bold;
+      transition: all 0.3s;
+    }
+
+    .contact-link:hover {
+      background-color: #138496;
+      transform: translateY(-2px);
+    }
+
+    .special-offer {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background-color: #dc3545;
+      color: white;
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      font-weight: bold;
+    }
+
+    .special-card {
+      position: relative;
+      border: 2px solid #dc3545;
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>Zinat AutoMarket Premium</h1>
+  <h2>Votre sélection exclusive de véhicules</h2>
+</header>
+
+<div class="cars-container">
+  <!-- Voiture 1 -->
+  <div class="car-card">
+    <img src="77.jpeg" alt="Peugeot 208" class="car-image">
+    <div class="car-info">
+      <h3 class="car-model">Peugeot 208</h3>
+      <span class="car-status new">Neuve</span>
+      <p class="car-price">17 000 000 fcfa</p>
+      <button class="buy-btn" onclick="acheter('Peugeot 208')">Acheter maintenant</button>
+    </div>
+  </div>
+
+  <!-- Voiture 2 -->
+  <div class="car-card special-card">
+    <div class="special-offer">PROMO</div>
+    <img src="55.jpeg" alt="Tesla Model 3" class="car-image">
+    <div class="car-info">
+      <h3 class="car-model">Tesla Model 3</h3>
+      <span class="car-status electric">Électrique</span>
+      <p class="car-price">39 000 000 fcfa</p>
+      <button class="buy-btn" onclick="acheter('Tesla Model 3')">Acheter maintenant</button>
+    </div>
+  </div>
+
+  <!-- Voiture 3 -->
+  <div class="car-card">
+    <img src="4elec.jpeg" alt="BMW Série 3" class="car-image">
+    <div class="car-info">
+      <h3 class="car-model">BMW Série 3</h3>
+      <span class="car-status used">Occasion</span>
+      <p class="car-price">18 900 000 fcfa</p>
+      <button class="buy-btn" onclick="acheter('BMW Série 3')">Acheter maintenant</button>
+    </div>
+  </div>
+
+  <!-- Voiture 4 -->
+  <div class="car-card">
+    <img src="555.jpeg" alt="Audi A3" class="car-image">
+    <div class="car-info">
+      <h3 class="car-model">Audi A3</h3>
+      <span class="car-status new">Neuve</span>
+      <p class="car-price">28 000 000 fcfa</p>
+      <button class="buy-btn" onclick="acheter('Audi A3')">Acheter maintenant</button>
+    </div>
+  </div>
+
+  <!-- Voiture 5 -->
+  <div class="car-card">
+    <img src="3333.jpeg" alt="Nissan Leaf" class="car-image">
+    <div class="car-info">
+      <h3 class="car-model">Nissan Leaf</h3>
+      <span class="car-status electric">Électrique</span>
+      <p class="car-price">25 000 000 fcfa</p>
+      <button class="buy-btn" onclick="acheter('Nissan Leaf')">Acheter maintenant</button>
+    </div>
+  </div>
+
+  <!-- Voiture 6 -->
+  <div class="car-card">
+    <img src="14elec.jpeg" alt="Audi A3" class="car-image">
+    <div class="car-info">
+      <h3 class="car-model">Audi A3</h3>
+      <span class="car-status new">Neuve</span>
+      <p class="car-price">28 000 000 fcfa</p>
+      <button class="buy-btn" onclick="acheter('Audi A3')">Acheter maintenant</button>
+    </div>
+  </div>
+
+  <!-- Voiture 7 -->
+  <div class="car-card special-card">
+    <div class="special-offer">-10%</div>
+    <img src="13.elec.jpeg" alt="Nissan Leaf" class="car-image">
+    <div class="car-info">
+      <h3 class="car-model">Nissan Leaf</h3>
+      <span class="car-status electric">Électrique</span>
+      <p class="car-price">25 000 000 fcfa</p>
+      <button class="buy-btn" onclick="acheter('Nissan Leaf')">Acheter maintenant</button>
+    </div>
+  </div>
+
+  <!-- Voiture 8 -->
+  <div class="car-card">
+    <img src="22.jpeg" alt="Audi A3" class="car-image">
+    <div class="car-info">
+      <h3 class="car-model">Audi A3</h3>
+      <span class="car-status new">Neuve</span>
+      <p class="car-price">28 000 000 fcfa</p>
+      <button class="buy-btn" onclick="acheter('Audi A3')">Acheter maintenant</button>
+    </div>
+  </div>
+
+  <!-- Voiture 9 -->
+  <div class="car-card">
+    <img src="kiyaoccatio.jpeg" alt="Nissan Leaf" class="car-image">
+    <div class="car-info">
+      <h3 class="car-model">Nissan Leaf</h3>
+      <span class="car-status electric">Électrique</span>
+      <p class="car-price">25 000 000 fcfa</p>
+      <button class="buy-btn" onclick="acheter('Nissan Leaf')">Acheter maintenant</button>
+    </div>
+  </div>
+
+  <!-- Voiture 10 -->
+  <div class="car-card">
+    <img src="lam7.jpeg" alt="Audi A3" class="car-image">
+    <div class="car-info">
+      <h3 class="car-model">Audi A3</h3>
+      <span class="car-status new">Neuve</span>
+      <p class="car-price">28 000 000 fcfa</p>
+      <button class="buy-btn" onclick="acheter('Audi A3')">Acheter maintenant</button>
+    </div>
+  </div>
+
+  <!-- Voiture 11 -->
+  <div class="car-card">
+    <img src="lam12.jpeg" alt="Nissan Leaf" class="car-image">
+    <div class="car-info">
+      <h3 class="car-model">Nissan Leaf</h3>
+      <span class="car-status electric">Électrique</span>
+      <p class="car-price">25 000 000 fcfa</p>
+      <button class="buy-btn" onclick="acheter('Nissan Leaf')">Acheter maintenant</button>
+    </div>
+  </div>
+
+  <!-- Voiture 12 -->
+  <div class="car-card">
+    <img src="oca10.jpeg" alt="Nissan Leaf" class="car-image">
+    <div class="car-info">
+      <h3 class="car-model">Nissan Leaf</h3>
+      <span class="car-status electric">Électrique</span>
+      <p class="car-price">25 000 000 fcfa</p>
+      <button class="buy-btn" onclick="acheter('Nissan Leaf')">Acheter maintenant</button>
+    </div>
+  </div>
+
+  <!-- Voiture 13 -->
+  <div class="car-card">
+    <img src="occ6.jpeg" alt="Audi A3" class="car-image">
+    <div class="car-info">
+      <h3 class="car-model">Audi A3</h3>
+      <span class="car-status new">Neuve</span>
+      <p class="car-price">28 000 000 fcfa</p>
+      <button class="buy-btn" onclick="acheter('Audi A3')">Acheter maintenant</button>
+    </div>
+  </div>
+
+  <!-- Voiture 14 -->
+  <div class="car-card special-card">
+    <div class="special-offer">EXCLU</div>
+    <img src="Sans titre.jpeg" alt="Nissan Leaf" class="car-image">
+    <div class="car-info">
+      <h3 class="car-model">Nissan Leaf</h3>
+      <span class="car-status electric">Électrique</span>
+      <p class="car-price">25 000 000 fcfa</p>
+      <button class="buy-btn" onclick="acheter('Nissan Leaf')">Acheter maintenant</button>
+    </div>
+  </div>
+
+  <!-- Voiture 15 -->
+  <div class="car-card">
+    <img src="u3.jpeg" alt="Nissan Leaf" class="car-image">
+    <div class="car-info">
+      <h3 class="car-model">Nissan Leaf</h3>
+      <span class="car-status electric">Électrique</span>
+      <p class="car-price">25 000 000 fcfa</p>
+      <button class="buy-btn" onclick="acheter('Nissan Leaf')">Acheter maintenant</button>
+    </div>
+  </div>
+
+  <!-- Voiture 16 -->
+  <div class="car-card">
+    <img src="77.jpeg" alt="Audi A3" class="car-image">
+    <div class="car-info">
+      <h3 class="car-model">Audi A3</h3>
+      <span class="car-status new">Neuve</span>
+      <p class="car-price">28 000 000 fcfa</p>
+      <button class="buy-btn" onclick="acheter('Audi A3')">Acheter maintenant</button>
+    </div>
+  </div>
+
+  <!-- Voiture 17 -->
+  <div class="car-card">
+    <img src="9.jpeg" alt="Nissan Leaf" class="car-image">
+    <div class="car-info">
+      <h3 class="car-model">Nissan Leaf</h3>
+      <span class="car-status electric">Électrique</span>
+      <p class="car-price">25 000 000 fcfa</p>
+      <button class="buy-btn" onclick="acheter('Nissan Leaf')">Acheter maintenant</button>
+    </div>
+  </div>
+</div>
+
+<div class="contact-section">
+  <a href="demand.php" class="contact-link">Contactez notre équipe commerciale</a>
+</div>
+
+
+<script>
+function acheter(modele, prix) {
+    // Demander les informations client
+    const nom = prompt("Veuillez entrer votre nom complet :");
+    if (!nom) return;
+    
+    const email = prompt("Veuillez entrer votre email :");
+    if (!email) return;
+    
+    const telephone = prompt("Veuillez entrer votre numéro de téléphone :");
+    if (!telephone) return;
+
+    // Envoyer les données au serveur
+    fetch('enregistrer_achat.php', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+        },
+        body: `modele=${encodeURIComponent(modele)}&prix=${encodeURIComponent(prix)}&nom=${encodeURIComponent(nom)}&email=${encodeURIComponent(email)}&telephone=${encodeURIComponent(telephone)}`
+    })
+    .then(response => response.text())
+    .then(data => {
+        alert(`Félicitations ${nom} pour votre choix du ${modele} !\n\nUn conseiller Zinat AutoMarket vous contactera au ${telephone} dans les plus brefs délais pour finaliser votre achat.`);
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        alert("Une erreur s'est produite. Veuillez nous contacter directement.");
+    });
+}
+</script>
+</body>
+</html>

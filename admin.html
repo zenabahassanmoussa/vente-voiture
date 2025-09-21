@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin - Zinat AutoMarket</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #8917ac;
+      --primary-dark: #e66ae6;
+      --secondary: #d1588e;
+      --light: #f8f9fa;
+      --dark: #212529;
+      --gray: #6c757d;
+      --light-gray: #e9ecef;
+      --white: #ffffff;
+      --admin-bg: #f5f7fa;
+      --card-bg: #ffffff;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: var(--admin-bg);
+      color: var(--dark);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin: 20px 0;
+      padding: 10px 15px;
+      background-color: var(--primary);
+      color: var(--white);
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    }
+    
+    .back-link:hover {
+      background-color: var(--primary-dark);
+      transform: translateX(-3px);
+    }
+    
+    .admin-header {
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+    }
+    
+    .admin-header h1 {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 15px;
+      position: relative;
+      display: inline-block;
+    }
+    
+    .admin-header h1::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 4px;
+      background: var(--secondary);
+      border-radius: 2px;
+    }
+    
+    .admin-header p {
+      color: var(--gray);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .dashboard-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin-top: 30px;
+    }
+    
+    .dashboard-card {
+      background: var(--card-bg);
+      border-radius: 12px;
+      padding: 30px;
+      text-align: center;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+      border-top: 4px solid var(--primary);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+    
+    .dashboard-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+    }
+    
+    .card-icon {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 20px;
+      color: var(--white);
+      font-size: 28px;
+    }
+    
+    .card-title {
+      font-size: 1.3rem;
+      color: var(--dark);
+      margin-bottom: 15px;
+    }
+    
+    .card-description {
+      color: var(--gray);
+      margin-bottom: 20px;
+      font-size: 0.95rem;
+    }
+    
+    .card-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background-color: var(--primary);
+      color: var(--white);
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 500;
+      transition: all 0.3s ease;
+      margin-top: auto;
+    }
+    
+    .card-link:hover {
+      background-color: var(--primary-dark);
+      transform: translateY(-2px);
+    }
+    
+    @media (max-width: 768px) {
+      .admin-header h1 {
+        font-size: 2rem;
+      }
+      
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+    
+    /* Animation */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .dashboard-card {
+      animation: fadeIn 0.5s ease-out forwards;
+    }
+    
+    .dashboard-card:nth-child(1) { animation-delay: 0.1s; }
+    .dashboard-card:nth-child(2) { animation-delay: 0.2s; }
+    .dashboard-card:nth-child(3) { animation-delay: 0.3s; }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="n.html" class="back-link">
+    <i class="fas fa-arrow-left"></i> Retour au tableau de bord
+  </a>
+  
+  <div class="admin-header">
+    <h1>Espace Administrateur</h1>
+    <p>Gérez facilement votre concession automobile Zinat AutoMarket</p>
+  </div>
+  
+  <div class="dashboard-grid">
+    <!-- Carte Ajouter un véhicule -->
+    <div class="dashboard-card">
+      <div class="card-icon">
+        <i class="fas fa-car"></i>
+      </div>
+      <h3 class="card-title">Ajouter un véhicule</h3>
+      <p class="card-description">Ajoutez de nouveaux véhicules à votre catalogue avec photos et descriptions détaillées.</p>
+      <a href="ajout_vehicules.php" class="card-link">
+        <i class="fas fa-plus"></i> Accéder
+      </a>
+    </div>
+    
+    <!-- Carte Supprimer un véhicule -->
+    <div class="dashboard-card">
+      <div class="card-icon">
+        <i class="fas fa-trash-alt"></i>
+      </div>
+      <h3 class="card-title">Gérer les véhicules</h3>
+      <p class="card-description">Supprimez ou modifiez les véhicules existants dans votre inventaire.</p>
+      <a href="admin.php" class="card-link">
+        <i class="fas fa-edit"></i> Accéder
+      </a>
+    </div>
+    
+    <!-- Carte Messages clients -->
+    <div class="dashboard-card">
+      <div class="card-icon">
+        <i class="fas fa-envelope"></i>
+      </div>
+      <h3 class="card-title">Demandes clients</h3>
+      <p class="card-description">Consultez et répondez aux demandes et questions de vos clients.</p>
+      <a href="message_client.php" class="card-link">
+        <i class="fas fa-inbox"></i> Accéder
+      </a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html> 

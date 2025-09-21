@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Zinat AutoMarket - Accueil</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #b328b3;
+      --secondary: #c5188c;
+      --dark: #1a1a2e;
+      --light: #f8f9fa;
+      --text-light: #ffffff;
+      --text-dark: #333333;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background: linear-gradient(135deg, var(--dark), #0f3460);
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+    }
+    
+    .main-container {
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px;
+      text-align: center;
+    }
+    
+    .logo {
+      margin-bottom: 30px;
+    }
+    
+    .logo h1 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+      background: linear-gradient(to right, var(--primary), var(--secondary));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin-bottom: 10px;
+    }
+    
+    .logo p {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(255,255,255,0.8);
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+      margin-top: 40px;
+      width: 100%;
+    }
+    
+    .nav-card {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 25px 20px;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255,255,255,0.1);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    
+    .nav-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 255, 255, 0.15);
+      box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+    }
+    
+    .nav-icon {
+      font-size: 2.5rem;
+      margin-bottom: 15px;
+      color: var(--text-light);
+    }
+    
+    .nav-title {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 20px;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--text-light);
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 500;
+      width: 100%;
+      transition: all 0.3s ease;
+    }
+    
+    .nav-link:hover {
+      transform: scale(1.05);
+      box-shadow: 0 5px 15px rgba(106, 17, 203, 0.4);
+    }
+    
+    /* Mobile optimizations */
+    @media (max-width: 600px) {
+      .nav-grid {
+        grid-template-columns: 1fr;
+        max-width: 350px;
+      }
+      
+      .nav-card {
+        padding: 20px 15px;
+      }
+      
+      body {
+        padding: 15px;
+      }
+    }
+    
+    /* Very small screens */
+    @media (max-width: 400px) {
+      .nav-link {
+        padding: 8px 15px;
+        font-size: 0.9rem;
+      }
+      
+      .nav-icon {
+        font-size: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="main-container">
+  <div class="logo">
+    <h1> Zina AutoMarket</h1>
+    <p>Découvrez notre sélection exclusive de véhicules d'exception</p>
+  </div>
+  
+  <div class="nav-grid">
+    <div class="nav-card">
+      <div class="nav-icon"><i class="fas fa-car-side"></i></div>
+      <div class="nav-title">Catalogue</div>
+      <a href="catalogue.html" class="nav-link">Voir les véhicules</a>
+    </div>
+    
+    <div class="nav-card">
+      <div class="nav-icon"><i class="fas fa-user"></i></div>
+      <div class="nav-title">Espace Client</div>
+      <a href="client.html" class="nav-link">Se connecter</a>
+    </div>
+    
+    <div class="nav-card">
+      <div class="nav-icon"><i class="fas fa-lock"></i></div>
+      <div class="nav-title">Administration</div>
+      <a href="admin.html" class="nav-link">Accéder</a>
+    </div>
+      
+    <div class="nav-card">
+      <div class="nav-icon"><i class="fas fa-phone-alt"></i></div>
+      <div class="nav-title">Contact</div>
+      <a href="demand.php" class="nav-link">Nous contacter</a>
+    </div>
+    <div class="nav-card">
+      <div class="nav-icon"><i class="fas fa-phone-alt"></i></div>
+      <div class="nav-title">Deconnexion</div>
+      <a href="index.php" class="nav-link">Deconnecter</a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

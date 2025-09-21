@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Catalogue Premium - Zinat AutoMarket</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root {
+      --primary: #eb2ab1;
+      --secondary: #660d5f;
+      --dark: #1a1a2e;
+      --light: #f8f9fa;
+      --gray: #6c757d;
+      --light-gray: #e9ecef;
+      --white: #ffffff;
+      --success: #8f20d8;
+      --danger: #42123a;
+    }
+    
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    body {
+      background-color: #f5f7fa;
+      color: var(--dark);
+      line-height: 1.6;
+    }
+    
+    .container {
+      max-width: 1400px;
+      margin: 0 auto;
+      padding: 20px;
+    }
+    
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 20px;
+      padding: 10px 15px;
+      background-color: var(--primary);
+      color: var(--white);
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    
+    .back-link:hover {
+      background-color: var(--secondary);
+      transform: translateX(-3px);
+    }
+    
+    header {
+      text-align: center;
+      margin-bottom: 30px;
+      padding: 20px 0;
+    }
+    
+    header h1 {
+      font-size: 2.5rem;
+      color: var(--primary);
+      margin-bottom: 10px;
+    }
+    
+    .search-filter-container {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      margin-bottom: 30px;
+      background: var(--white);
+      padding: 20px;
+      border-radius: 10px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    }
+    
+    @media (min-width: 768px) {
+      .search-filter-container {
+        grid-template-columns: 1fr auto;
+      }
+    }
+    
+    .search-box {
+      position: relative;
+    }
+    
+    .search-box input {
+      width: 100%;
+      padding: 12px 20px 12px 45px;
+      border: 2px solid var(--light-gray);
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+    }
+    
+    .search-box input:focus {
+      border-color: var(--primary);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(106, 17, 203, 0.2);
+    }
+    
+    .search-box i {
+      position: absolute;
+      left: 15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--gray);
+    }
+    
+    .filter-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+    }
+    
+    .filter-btn {
+      padding: 10px 20px;
+      background-color: var(--light-gray);
+      color: var(--dark);
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      font-weight: 500;
+    }
+    
+    .filter-btn.active {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: var(--white);
+    }
+    
+    .filter-btn:hover:not(.active) {
+      background-color: #d1d5db;
+    }
+    
+    .vehicle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    
+    .vehicle-card {
+      background: var(--white);
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .vehicle-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    }
+    
+    .vehicle-image {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+    
+    .vehicle-card:hover .vehicle-image {
+      transform: scale(1.05);
+    }
+    
+    .vehicle-badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      padding: 5px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    
+    .badge-new {
+      background-color: var(--success);
+      color: white;
+    }
+    
+    .badge-used {
+      background-color: var(--danger);
+      color: white;
+    }
+    
+    .badge-electric {
+      background-color: #17a2b8;
+      color: white;
+    }
+    
+    .vehicle-content {
+      padding: 20px;
+      flex-grow: 1;
+      display: flex;
+      flex-direction: column;
+    }
+    
+    .vehicle-make {
+      font-size: 1.2rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--primary);
+    }
+    
+    .vehicle-model {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+    
+    .vehicle-price {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--success);
+      margin-bottom: 15px;
+    }
+    
+    .vehicle-features {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 15px;
+    }
+    
+    .feature {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 0.9rem;
+      color: var(--gray);
+    }
+    
+    .vehicle-actions {
+      margin-top: auto;
+      display: flex;
+      gap: 10px;
+    }
+    
+    .action-btn {
+      flex: 1;
+      padding: 10px;
+      border: none;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+    
+    .btn-primary {
+      background-color: var(--primary);
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background-color: #5a0db0;
+    }
+    
+    .btn-secondary {
+      background-color: var(--light-gray);
+      color: var(--dark);
+    }
+    
+    .btn-secondary:hover {
+      background-color: #d1d5db;
+    }
+    
+    .no-results {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 50px;
+      color: var(--gray);
+    }
+    
+    /* Modal */
+    .modal {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0,0,0,0.7);
+      z-index: 1000;
+      overflow-y: auto;
+    }
+    
+    .modal-content {
+      background-color: var(--white);
+      margin: 50px auto;
+      max-width: 800px;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+      animation: modalFadeIn 0.3s ease-out;
+    }
+    
+    @keyframes modalFadeIn {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    
+    .close-modal {
+      position: absolute;
+      top: 20px;
+      right: 20px;
+      font-size: 2rem;
+      color: var(--white);
+      cursor: pointer;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .vehicle-grid {
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+      }
+      
+      header h1 {
+        font-size: 2rem;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      .filter-buttons {
+        flex-direction: column;
+      }
+      
+      .filter-btn {
+        width: 100%;
+      }
+      
+      .vehicle-actions {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <a href="n.html" class="back-link">
+    <i class="fas fa-arrow-left"></i> Retour à l'accueil
+  </a>
+  
+  <header>
+    <h1>Catalogue des Véhicules</h1>
+    <p>Découvrez notre sélection exclusive de véhicules</p>
+  </header>
+  
+  <div class="search-filter-container">
+    <div class="search-box">
+      <i class="fas fa-search"></i>
+      <input type="text" id="searchInput" placeholder="Rechercher un véhicule...">
+    </div>
+    
+    <div class="filter-buttons">
+      <button class="filter-btn active" data-filter="all">Tous</button>
+      <button class="filter-btn" data-filter="neuf">Neufs</button>
+      <button class="filter-btn" data-filter="occasion">Occasions</button>
+      <button class="filter-btn" data-filter="electrique">Électriques</button>
+    </div>
+  </div>
+  
+  <div class="vehicle-grid" id="vehicleGrid"></div>
+</div>
+
+<!-- Modal -->
+<div class="modal" id="vehicleModal">
+  <span class="close-modal">&times;</span>
+  <div class="modal-content" id="modalContent"></div>
+</div>
+
+<script>
+const vehicles = [
+  // 🔹 Neuf (10+)
+  { 
+    marque: "Peugeot", 
+    modele: "208", 
+    prix: 18000000, 
+    categorie: "neuf", 
+    image: "1.jpg",
+    annee: 2023,
+    carburant: "Essence",
+    puissance: "75 ch",
+    consommation: "4.5L/100km",
+    description: "La Peugeot 208 allie élégance et performance dans un format compact idéal pour la ville."
+  },
+  { 
+    marque: "Renault", 
+    modele: "Captur", 
+    prix: 20000000, 
+    categorie: "neuf", 
+    image: "imag.jpeg",
+    annee: 2023,
+    carburant: "Diesel",
+    puissance: "90 ch",
+    consommation: "4.1L/100km",
+    description: "SUV compact avec une personnalité unique et un intérieur modulable."
+  },
+  { 
+    marque: "Volkswagen", 
+    modele: "Golf 8", 
+    prix: 25000000, 
+    categorie: "neuf", 
+    image: "1 elec.jpeg",
+    annee: 2023,
+    carburant: "Essence",
+    puissance: "110 ch",
+    consommation: "5.2L/100km",
+    description: "Légendaire compact allemand avec une technologie de pointe."
+  },
+  { 
+    marque: "Toyota", 
+    modele: "Yaris 2023", 
+    prix: 19000000, 
+    categorie: "neuf", 
+    image: "2elec.jpeg",
+    annee: 2023,
+    carburant: "Hybride",
+    puissance: "116 ch",
+    consommation: "3.8L/100km",
+    description: "Technologie hybride éprouvée dans un format urbain pratique."
+  },
+  { 
+    marque: "Citroën", 
+    modele: "C3", 
+    prix: 17000000, 
+    categorie: "neuf", 
+    image: "3elec.jpeg",
+    annee: 2023,
+    carburant: "Essence",
+    puissance: "82 ch",
+    consommation: "4.9L/100km",
+    description: "Confort d'exception et design distinctif à prix accessible."
+  },
+  { 
+    marque: "Ford", 
+    modele: "Puma", 
+    prix: 21000000, 
+    categorie: "neuf", 
+    image: "12ele.jpeg",
+    annee: 2023,
+    carburant: "Essence",
+    puissance: "125 ch",
+    consommation: "5.4L/100km",
+    description: "SUV compact sportif avec un grand coffre de 456 litres."
+  },
+  { 
+    marque: "Dacia", 
+    modele: "Duster", 
+    prix: 16000000, 
+    categorie: "neuf", 
+    image: "555.jpeg",
+    annee: 2023,
+    carburant: "Essence",
+    puissance: "90 ch",
+    consommation: "5.8L/100km",
+    description: "SUV robuste et économique, parfait pour les familles."
+  },
+  { 
+    marque: "Hyundai", 
+    modele: "i20", 
+    prix: 18500000, 
+    categorie: "neuf", 
+    image: "3333.jpeg",
+    annee: 2023,
+    carburant: "Essence",
+    puissance: "100 ch",
+    consommation: "5.1L/100km",
+    description: "Citadine moderne avec une garantie de 5 ans."
+  },
+  { 
+    marque: "Nissan", 
+    modele: "Micra", 
+    prix: 17500000, 
+    categorie: "neuf", 
+    image: "images.jpeg",
+    annee: 2023,
+    carburant: "Essence",
+    puissance: "90 ch",
+    consommation: "4.9L/100km",
+    description: "Style distinctif et agilité urbaine incomparable."
+  },
+  { 
+    marque: "Kia", 
+    modele: "Rio", 
+    prix: 17900000, 
+    categorie: "neuf", 
+    image: "kiyaoccatio.jpeg",
+    annee: 2023,
+    carburant: "Essence",
+    puissance: "84 ch",
+    consommation: "5.0L/100km",
+    description: "Fiabilité légendaire et design dynamique."
+  },
+
+  // 🔹 Occasion (10+)
+  { 
+    marque: "Audi", 
+    modele: "A3 2016", 
+    prix: 14000000, 
+    categorie: "occasion", 
+    image: "14elec.jpeg",
+    annee: 2016,
+    carburant: "Diesel",
+    puissance: "110 ch",
+    consommation: "4.2L/100km",
+    description: "Prestige allemand dans un format compact premium."
+  },
+  { 
+    marque: "BMW", 
+    modele: "Série 1 2017", 
+    prix: 15000000, 
+    categorie: "occasion", 
+    image: "520.jpeg",
+    annee: 2017,
+    carburant: "Essence",
+    puissance: "136 ch",
+    consommation: "5.5L/100km",
+    description: "Conduite sportive et intérieur luxueux."
+  },
+  { 
+    marque: "Ford", 
+    modele: "Fiesta 2018", 
+    prix: 9500000, 
+    categorie: "occasion", 
+    image: "74.jpeg",
+    annee: 2018,
+    carburant: "Essence",
+    puissance: "100 ch",
+    consommation: "5.0L/100km",
+    description: "Citadine fun à conduire avec une bonne tenue de route."
+  },
+  { 
+    marque: "Opel", 
+    modele: "Corsa 2015", 
+    prix: 7800000, 
+    categorie: "occasion", 
+    image: "3elec.jpeg",
+    annee: 2015,
+    carburant: "Diesel",
+    puissance: "95 ch",
+    consommation: "3.7L/100km",
+    description: "Économique et fiable, parfaite pour la ville."
+  },
+  { 
+    marque: "Renault", 
+    modele: "Clio 2014", 
+    prix: 8200000, 
+    categorie: "occasion", 
+    image: "2.jpeg",
+    annee: 2014,
+    carburant: "Essence",
+    puissance: "90 ch",
+    consommation: "5.2L/100km",
+    description: "Véhicule polyvalent avec un bon rapport qualité-prix."
+  },
+  { 
+    marque: "Fiat", 
+    modele: "Panda 2013", 
+    prix: 6000000, 
+    categorie: "occasion", 
+    image: "14elec.jpeg",
+    annee: 2013,
+    carburant: "Essence",
+    puissance: "69 ch",
+    consommation: "4.8L/100km",
+    description: "Mini citadine ultra-maniable et économique."
+  },
+  { 
+    marque: "Seat", 
+    modele: "Ibiza 2016", 
+    prix: 8800000, 
+    categorie: "occasion", 
+    image: "888.jpeg",
+    annee: 2016,
+    carburant: "Diesel",
+    puissance: "90 ch",
+    consommation: "3.9L/100km",
+    description: "Style sportif et consommation réduite."
+  },
+  { 
+    marque: "Skoda", 
+    modele: "Fabia 2017", 
+    prix: 9200000, 
+    categorie: "occasion", 
+    image: "55.jpeg",
+    annee: 2017,
+    carburant: "Essence",
+    puissance: "95 ch",
+    consommation: "5.0L/100km",
+    description: "Espace intérieur surprenant pour ce segment."
+  },
+  { 
+    marque: "Mazda", 
+    modele: "2 2015", 
+    prix: 8500000, 
+    categorie: "occasion", 
+    image: "e.jpeg",
+    annee: 2015,
+    carburant: "Essence",
+    puissance: "90 ch",
+    consommation: "5.1L/100km",
+    description: "Design élégant et fiabilité japonaise."
+  },
+  { 
+    marque: "Chevrolet", 
+    modele: "Spark 2012", 
+    prix: 5400000, 
+    categorie: "occasion", 
+    image: "image.jpeg",
+    annee: 2012,
+    carburant: "Essence",
+    puissance: "70 ch",
+    consommation: "5.4L/100km",
+    description: "Mini-citadine économique et facile à garer."
+  },  
+
+  // 🔹 Électrique (10+)
+  { 
+    marque: "Tesla", 
+    modele: "Model 3", 
+    prix: 38000000, 
+    categorie: "electrique", 
+    image: "la2.jpeg",
+    annee: 2023,
+    carburant: "Électrique",
+    puissance: "283 ch",
+    autonomie: "448 km",
+    description: "Performance exceptionnelle et technologie de pointe."
+  },
+  { 
+    marque: "Renault", 
+    modele: "ZOE", 
+    prix: 22000000, 
+    categorie: "electrique", 
+    image: "lam.jpeg",
+    annee: 2023,
+    carburant: "Électrique",
+    puissance: "135 ch",
+    autonomie: "395 km",
+    description: "Référence des véhicules électriques accessibles."
+  },
+  { 
+    marque: "Peugeot", 
+    modele: "e-208", 
+    prix: 24000000, 
+    categorie: "electrique", 
+    image: "lam9.jpeg",
+    annee: 2023,
+    carburant: "Électrique",
+    puissance: "136 ch",
+    autonomie: "362 km",
+    description: "Style français et zéro émission."
+  },
+  { 
+    marque: "Nissan", 
+    modele: "Leaf", 
+    prix: 21000000, 
+    categorie: "electrique", 
+    image: "lam12.jpeg",
+    annee: 2023,
+    carburant: "Électrique",
+    puissance: "150 ch",
+    autonomie: "385 km",
+    description: "Pionnier des véhicules électriques, toujours d'actualité."
+  },
+  { 
+    marque: "Hyundai", 
+    modele: "Kona Electric", 
+    prix: 29000000, 
+    categorie: "electrique", 
+    image: "occa12.jpeg",
+    annee: 2023,
+    carburant: "Électrique",
+    puissance: "204 ch",
+    autonomie: "484 km",
+    description: "SUV électrique avec une grande autonomie."
+  },
+  { 
+    marque: "Kia", 
+    modele: "e-Niro", 
+    prix: 27500000, 
+    categorie: "electrique", 
+    image: "occa7.jpeg",
+    annee: 2023,
+    carburant: "Électrique",
+    puissance: "204 ch",
+    autonomie: "455 km",
+    description: "Espace et praticité dans un véhicule 100% électrique."
+  },
+  { 
+    marque: "BMW", 
+    modele: "i3", 
+    prix: 26000000, 
+    categorie: "electrique", 
+    image: "z.jpeg",
+    annee: 2023,
+    carburant: "Électrique",
+    puissance: "170 ch",
+    autonomie: "310 km",
+    description: "Design avant-gardiste et matériaux durables."
+  },
+  { 
+    marque: "Volkswagen", 
+    modele: "ID.3", 
+    prix: 32000000, 
+    categorie: "electrique", 
+    image: "u6.jpeg",
+    annee: 2023,
+    carburant: "Électrique",
+    puissance: "204 ch",
+    autonomie: "426 km",
+    description: "La Golf du futur, 100% électrique."
+  },
+  { 
+    marque: "Mini", 
+    modele: "Cooper SE", 
+    prix: 31000000, 
+    categorie: "electrique", 
+    image: "u4.jpeg",
+    annee: 2023,
+    carburant: "Électrique",
+    puissance: "184 ch",
+    autonomie: "234 km",
+    description: "Légendaire Mini, maintenant électrique."
+  },
+  { 
+    marque: "Dacia", 
+    modele: "Spring", 
+    prix: 16000000, 
+    categorie: "electrique", 
+    image: "occasion3.jpeg",
+    annee: 2023,
+    carburant: "Électrique",
+    puissance: "65 ch",
+    autonomie: "230 km",
+    description: "Le véhicule électrique le plus abordable du marché."
+  }
+];
+
+function afficherVehicules(filtre = 'all', searchTerm = '') {
+  const grid = document.getElementById("vehicleGrid");
+  grid.innerHTML = "";
+  
+  let filteredVehicles = vehicles;
+  
+  if (filtre !== 'all') {
+    filteredVehicles = filteredVehicles.filter(v => v.categorie === filtre);
+  }
+  
+  if (searchTerm) {
+    const term = searchTerm.toLowerCase();
+    filteredVehicles = filteredVehicles.filter(v => 
+      v.marque.toLowerCase().includes(term) || 
+      v.modele.toLowerCase().includes(term) ||
+      v.description.toLowerCase().includes(term)
+    );
+  }
+  
+  if (filteredVehicles.length === 0) {
+    grid.innerHTML = `
+      <div class="no-results">
+        <i class="fas fa-car-crash" style="font-size: 3rem; color: #ccc; margin-bottom: 20px;"></i>
+        <h3>Aucun véhicule trouvé</h3>
+        <p>Essayez de modifier vos critères de recherche</p>
+      </div>
+    `;
+    return;
+  }
+  
+  filteredVehicles.forEach(v => {
+    const card = document.createElement("div");
+    card.className = "vehicle-card";
+    
+    let badgeClass = '';
+    let badgeText = '';
+    
+    if (v.categorie === 'neuf') {
+      badgeClass = 'badge-new';
+      badgeText = 'Neuf';
+    } else if (v.categorie === 'occasion') {
+      badgeClass = 'badge-used';
+      badgeText = 'Occasion';
+    } else if (v.categorie === 'electrique') {
+      badgeClass = 'badge-electric';
+      badgeText = 'Électrique';
+    }
+    
+    card.innerHTML = `
+      <div style="position: relative; overflow: hidden;">
+        <img src="${v.image}" alt="${v.marque} ${v.modele}" class="vehicle-image">
+        <span class="vehicle-badge ${badgeClass}">${badgeText}</span>
+      </div>
+      <div class="vehicle-content">
+        <div class="vehicle-make">${v.marque}</div>
+        <div class="vehicle-model">${v.modele}</div>
+        <div class="vehicle-price">${v.prix.toLocaleString()} FCFA</div>
+        
+        <div class="vehicle-features">
+          <div class="feature"><i class="fas fa-calendar-alt"></i> ${v.annee}</div>
+          ${v.carburant === 'Électrique' ? 
+            `<div class="feature"><i class="fas fa-bolt"></i> ${v.autonomie} km</div>` : 
+            `<div class="feature"><i class="fas fa-gas-pump"></i> ${v.carburant}</div>`}
+          <div class="feature"><i class="fas fa-tachometer-alt"></i> ${v.puissance}</div>
+        </div>
+        
+        <div class="vehicle-actions">
+          <button class="action-btn btn-secondary view-details" data-id="${v.marque}-${v.modele}">
+            <i class="fas fa-info-circle"></i> Détails
+          </button>
+          <button class="action-btn btn-primary contact-btn">
+            <i class="fas fa-phone-alt"></i> Contacter
+          </button>
+        </div>
+      </div>
+    `;
+    
+    grid.appendChild(card);
+  });
+  
+  document.querySelectorAll('.view-details').forEach(btn => {
+    btn.addEventListener('click', function() {
+      const id = this.getAttribute('data-id');
+      const vehicle = vehicles.find(v => `${v.marque}-${v.modele}` === id);
+      ouvrirModal(vehicle);
+    });
+  });
+  
+  document.querySelectorAll('.contact-btn').forEach(btn => {
+    btn.addEventListener('click', function() {
+      alert("Un conseiller vous contactera sous 24h pour plus d'informations.");
+    });
+  });
+}
+
+function ouvrirModal(vehicle) {
+  const modal = document.getElementById("vehicleModal");
+  const modalContent = document.getElementById("modalContent");
+  
+  modalContent.innerHTML = `
+    <div style="display: grid; grid-template-columns: 1fr; gap: 20px;">
+      <div style="height: 300px; overflow: hidden;">
+        <img src="${vehicle.image}" alt="${vehicle.marque} ${vehicle.modele}" style="width: 100%; height: 100%; object-fit: cover;">
+      </div>
+      
+      <div style="padding: 20px;">
+        <h2 style="color: var(--primary); margin-bottom: 10px;">${vehicle.marque} ${vehicle.modele}</h2>
+        <div style="font-size: 1.5rem; font-weight: bold; color: var(--success); margin-bottom: 20px;">${vehicle.prix.toLocaleString()} FCFA</div>
+        
+        <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 15px; margin-bottom: 20px;">
+          <div style="background: #f5f5f5; padding: 10px; border-radius: 8px;">
+            <div style="font-size: 0.9rem; color: var(--gray);">Année</div>
+            <div style="font-weight: bold;">${vehicle.annee}</div>
+          </div>
+          
+          <div style="background: #f5f5f5; padding: 10px; border-radius: 8px;">
+            <div style="font-size: 0.9rem; color: var(--gray);">Carburant</div>
+            <div style="font-weight: bold;">${vehicle.carburant}</div>
+          </div>
+          
+          <div style="background: #f5f5f5; padding: 10px; border-radius: 8px;">
+            <div style="font-size: 0.9rem; color: var(--gray);">Puissance</div>
+            <div style="font-weight: bold;">${vehicle.puissance}</div>
+          </div>
+          
+          ${vehicle.autonomie ? `
+          <div style="background: #f5f5f5; padding: 10px; border-radius: 8px;">
+            <div style="font-size: 0.9rem; color: var(--gray);">Autonomie</div>
+            <div style="font-weight: bold;">${vehicle.autonomie} km</div>
+          </div>
+          ` : ''}
+        </div>
+        
+        <h3 style="margin-bottom: 10px;">Description</h3>
+        <p style="margin-bottom: 20px; line-height: 1.6;">${vehicle.description}</p>
+        
+        <button style="padding: 12px 24px; background: var(--primary); color: white; border: none; border-radius: 8px; font-weight: bold; cursor: pointer; width: 100%;">
+          <i class="fas fa-phone-alt"></i> Contacter un conseiller
+        </button>
+      </div>
+    </div>
+  `;
+  
+  modal.style.display = "block";
+  
+  document.querySelector('.close-modal').addEventListener('click', function() {
+    modal.style.display = "none";
+  });
+  
+  window.addEventListener('click', function(event) {
+    if (event.target === modal) {
+      modal.style.display = "none";
+    }
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  afficherVehicules();
+  
+  const boutons = document.querySelectorAll(".filter-btn");
+  boutons.forEach(btn => {
+    btn.addEventListener("click", () => {
+      boutons.forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+      const searchTerm = document.getElementById("searchInput").value;
+      afficherVehicules(btn.dataset.filter, searchTerm);
+    });
+  });
+  
+  document.getElementById("searchInput").addEventListener("input", function() {
+    const activeFilter = document.querySelector(".filter-btn.active").dataset.filter;
+    afficherVehicules(activeFilter, this.value);
+  });
+});
+</script>
+
+</body>
+</html>

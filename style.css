@@ -1,0 +1,234 @@
+/* === RESET === */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  background-image: url(ingmar-E_PKxMtARbw-unsplash.jpg);
+}
+
+/* === HEADER === */
+header {
+  background-color: #cc66cc;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 40px;
+  flex-wrap: wrap;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  border-radius: 0 0 30px 30px;
+}
+
+.logo h1 {
+  font-size: 28px;
+  color: rgb(15, 14, 14);
+}
+
+.logo span {
+  color: #660066;
+  font-weight: bold;
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  gap: 20px;
+}
+
+nav a {
+  color: rgb(14, 13, 13);
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 16px;
+  background-color: #990099;
+  border-radius: 20px;
+  transition: background 0.3s;
+}
+
+nav a:hover {
+  background-color: #7a007a;
+}
+
+/* === SEARCH BAR === */
+.search-bar {
+  display: flex;
+  align-items: center;
+  margin-top: 10px;
+}
+
+.search-bar input {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 20px 0 0 20px;
+  outline: none;
+  width: 200px;
+}
+
+.search-bar button {
+  padding: 8px 12px;
+  background-color: #990099;
+  color: white;
+  border: none;
+  border-radius: 0 20px 20px 0;
+  cursor: pointer;
+}
+
+.search-bar button i {
+  font-size: 16px;
+}
+
+/* === HERO SECTION === */
+.hero {
+  background: url('https://via.placeholder.com/1600x500/ffccff/330033?text=ZINAT+AUTOMARKET') no-repeat center center/cover;
+  text-align: center;
+  padding: 100px 20px;
+  color: white;
+}
+
+.hero h2 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+}
+
+.hero p {
+  font-size: 1.2rem;
+  margin-bottom: 30px;
+}
+
+.hero .btn {
+  background-color: #660066;
+  color: white;
+  padding: 12px 24px;
+  border-radius: 30px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.hero .btn:hover {
+  background-color: #4d004d;
+}
+
+/* === CATALOGUE === */
+.catalog {
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.catalog h2 {
+  font-size: 2rem;
+  margin-bottom: 30px;
+  color: #660066;
+}
+
+/* === FILTRES === */
+.filters {
+  margin-bottom: 30px;
+}
+
+.filter-btn {
+  background-color: #f0c4f7;
+  border: none;
+  padding: 10px 20px;
+  margin: 0 10px;
+  border-radius: 25px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+  background-color: #990099;
+  color: rgb(48, 44, 44);
+}
+
+/* === VOITURES === */
+.car-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  justify-content: center;
+}
+
+/* Chaque voiture peut être ajoutée dynamiquement avec ce style */
+.car-card {
+  width: 280px;
+  background-color: #fff0fb;
+  border-radius: 20px;
+  padding: 15px;
+  box-shadow: 0 6px 12px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.car-card:hover {
+  transform: translateY(-5px);
+}
+
+.car-card img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+.car-card h3 {
+  color: #4a004a;
+  margin-bottom: 5px;
+}
+
+.car-card p {
+  color: #555;
+  margin-bottom: 10px;
+}
+
+.car-card button {
+  background-color: #4d004d;
+  color: white;
+  border: none;
+  padding: 10px 15px;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+/* === FOOTER === */
+footer {
+  background-color: #5b005b;
+  color: white;
+  text-align: center;
+  padding: 20px;
+  border-radius: 30px 30px 0 0;
+  margin-top: 60px;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  nav ul {
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 10px;
+  }
+
+  .search-bar {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .search-bar input {
+    width: 100%;
+    max-width: 300px;
+  }
+
+  .car-list {
+    flex-direction: column;
+    align-items: center;
+  }
+}

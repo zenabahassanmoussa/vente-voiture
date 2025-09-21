@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Tableau de Bord</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+    }
+
+    /* Barre de navigation latérale */
+    nav {
+      width: 200px;
+      background-color: #9b1084;
+      display: flex;
+      flex-direction: column;
+    }
+
+    nav a {
+      padding: 20px;
+      color: #131112;
+      text-decoration: none;
+      transition: background 0.3s;
+    }
+
+    nav a:hover {
+      background-color: #4d345e;
+    }
+
+    /* Zone principale */
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* En-tête */
+    header {
+      background-color: #e97fce;
+      color: white;
+      padding: 15px;
+      text-align: center;
+      font-size: 1.2em;
+    }
+
+    /* Contenu principal */
+    .content {
+      flex: 1;
+      overflow: hidden;
+    }
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Barre de navigation -->
+  <nav>
+    <a href="#" data-page="acceuil.html">Accueil</a>
+    <a href="#" data-page="admin.html">Admin</a>
+    <a href="#" data-page="client.html">Client</a>
+  </nav>
+
+  <!-- Zone principale -->
+  <main>
+    <header>Tableau de Bord</header>
+    <div class="content">
+      <iframe id="pageFrame" src="accueil.html"></iframe>
+    </div>
+  </main>
+
+  <!-- Script pour changer la page -->
+  <script>
+    const links = document.querySelectorAll('nav a');
+    const iframe = document.getElementById('pageFrame');
+
+    links.forEach(link => {
+      link.addEventListener('click', function(e) {
+        e.preventDefault();
+        const page = this.getAttribute('data-page');
+        iframe.src = page;
+      });
+    });
+  </script>
+
+</body>
+</html>
